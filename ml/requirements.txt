@@ -1,0 +1,2 @@
+# SAI Turismo — Dependencias del módulo Python; instalar en un entorno virtual, no subir el entorno al repositorio.
+scikit-learn>=1.5,<2

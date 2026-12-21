@@ -1,0 +1,4 @@
+// SAI Turismo — Incluye el módulo Android app y las dependencias sincronizadas por Capacitor.
+include ':app'
+
+apply from: 'capacitor.settings.gradle'

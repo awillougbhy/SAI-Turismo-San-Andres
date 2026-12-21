@@ -1,0 +1,50 @@
+/* SAI Turismo — Hoja de estilos del portal React: navegación, formularios, tarjetas, detalle, indicadores, guía y horarios. */
+.portal{min-height:100vh;background:#f4f9f8;color:#163f4a;font-family:'Segoe UI',sans-serif;display:flex;flex-direction:column}
+/* Encabezado, pie de página y navegación flexible. */
+.portal-header,.portal-footer{background:#063b4c;color:white}
+.portal-header .portal-brand{color:white;text-decoration:none;font-weight:800;font-size:1.3rem}
+.portal-footer{padding:1.4rem;text-align:center;margin-top:auto}
+.portal-nav{display:flex;flex-wrap:wrap;gap:.6rem}
+.portal-primary{background:#007b80;color:white;border:1px solid #007b80;font-weight:600}
+.portal-primary:hover,.portal-primary:focus{background:#063b4c;color:white;border-color:#063b4c}
+.portal-intro{padding:1.6rem 0}
+.portal h1,.portal h2,.portal h3{font-weight:700;color:#063b4c}
+.portal h3{font-size:1.2rem}
+/* Paneles y tarjetas reutilizables del catálogo. */
+.portal-panel,.portal-card{background:white;border:1px solid #d9e7e8;border-radius:15px;padding:1.5rem;box-shadow:0 4px 16px #063b4c0c;overflow-wrap:anywhere}
+.portal-card{padding:0;overflow:hidden}
+.portal-card img{width:100%;height:190px;object-fit:cover;background:#d8e9e9}
+.portal-detail-img{width:100%;height:330px;object-fit:cover;border-radius:12px}
+/* Campos y filtros adaptables, incluido el acceso a cuentas. */
+.portal-field{display:block;font-weight:600;font-size:.9rem;margin-bottom:1rem}
+.portal-field input,.portal-field select,.portal-field textarea{margin-top:.35rem;font-weight:400}
+.portal-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:0 1rem}
+.portal-auth{max-width:540px;margin:auto}
+/* Barras horizontales para indicadores. */
+.portal-bar{display:grid;grid-template-columns:95px 1fr 45px;gap:10px;align-items:center;margin:10px 0;font-size:.85rem}
+.portal-bar div{background:#e1efef;height:15px;border-radius:5px}
+.portal-bar i{background:#008f95;display:block;height:100%;border-radius:5px}
+@media(max-width:600px){.portal-panel{padding:1rem}.portal-detail-img{height:220px}}
+/* Horarios y guía */
+/* Horario semanal y avisos de solicitud por encargo. */
+.sched{margin:.5rem 0 .8rem}
+.sched-days{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.4rem}
+.sched-days span,.sched-days label{min-width:2.6rem;text-align:center;padding:.15rem .4rem;border-radius:8px;font-size:.78rem;font-weight:600;background:#eef3f3;color:#8aa3a8;text-decoration:line-through}
+.sched-days .on{background:#007b80;color:white;text-decoration:none}
+.sched-pick label{cursor:pointer;text-decoration:none;color:#163f4a}
+.sched-pick label.on{color:white}
+.sched-request{background:#fff6e0;border-radius:8px;padding:.4rem .6rem;margin-bottom:.4rem}
+.sched-fields legend{float:none;width:auto;margin-bottom:.6rem}
+/* Guía de experiencias y coincidencia de fechas de viaje. */
+.guide-trip{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.guide-item{display:flex;flex-direction:column;gap:.35rem;text-align:left;background:white;border:1px solid #d9e7e8;border-radius:15px;padding:1rem 1.1rem;box-shadow:0 4px 16px #063b4c0c;color:#163f4a;transition:.15s}
+.guide-item:hover,.guide-item:focus-visible{border-color:#007b80;transform:translateY(-2px)}
+.guide-item strong{font-size:1.05rem;color:#063b4c}
+.guide-item span{font-size:.85rem;color:#4b6a72}
+.guide-item small{color:#007b80;font-weight:600;margin-top:auto}
+.guide-match{font-size:.88rem;border-radius:8px;padding:.35rem .6rem}
+.guide-match.ok{background:#e4f5ee;color:#13603f}
+.guide-match.no{background:#fdecea;color:#8a2a1f}
+/* Cuadrícula de servicios seleccionables en administración. */
+.xa-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.4rem 1rem}

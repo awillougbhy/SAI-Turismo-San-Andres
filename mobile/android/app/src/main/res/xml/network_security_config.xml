@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SAI Turismo — Política de red del prototipo: permite tráfico HTTP para la red local. No es una configuración final de seguridad para publicación pública. -->
+<network-security-config>
+    <!-- capacitor:cleartext created ref -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

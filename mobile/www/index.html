@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- SAI Turismo — Pantalla inicial local de la aplicación Capacitor: recibe una dirección del backend y el idioma antes de abrir el portal en el WebView. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAI Turismo</title>
+<style>
+  /* Paleta y distribución visual de la pantalla de conexión. */
+  :root { --mar: #1f5f73; --arena: #f6efe3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: linear-gradient(180deg, #1f5f73 0%, #2a7a8f 55%, #f6efe3 55%); color: #1b2b31;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .logo { color: #fff; text-align: center; margin-bottom: 24px; }
+  .logo h1 { margin: 8px 0 4px; font-size: 1.7rem; }
+  .logo p { margin: 0; opacity: .85; }
+  .card { background: #fff; border-radius: 16px; padding: 22px; width: 100%; max-width: 380px;
+          box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+  label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: 6px; }
+  input { width: 100%; font-size: 1rem; padding: 12px; border: 1px solid #c9d3d6; border-radius: 10px; }
+  button { width: 100%; margin-top: 14px; padding: 13px; font-size: 1rem; font-weight: 600; border: 0;
+           border-radius: 10px; background: var(--mar); color: #fff; }
+  button:disabled { opacity: .6; }
+  .help { font-size: .82rem; color: #5b6b70; margin-top: 12px; line-height: 1.4; }
+  .msg { margin-top: 12px; font-size: .9rem; min-height: 1.2em; }
+  .msg.err { color: #b3261e; }
+  select { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #c9d3d6; font-size: .95rem; }
+</style>
+</head>
+<body>
+  <!-- Identidad de SAI Turismo y nombre del destino. -->
+  <div class="logo">
+    <div style="font-size:2.6rem">🌴</div>
+    <h1>SAI Turismo</h1>
+    <p>San Andrés, Providencia y Santa Catalina</p>
+  </div>
+  <!-- Formulario de conexión al servidor y selección entre español, inglés y Kriol. -->
+  <div class="card">
+    <form id="f" novalidate>
+    <label for="srv" id="lblSrv">Dirección del servidor</label>
+    <input id="srv" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://192.168.1.15:8000">
+    <select id="lang" aria-label="Idioma">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="icr">Kriol (San Andrés)</option>
+    </select>
+    <button id="go" type="submit">Entrar al portal</button>
+    </form>
+    <div id="msg" class="msg" role="status"></div>
+    <p class="help" id="help">Prototipo académico. El celular y el computador que ejecuta el servidor deben estar en la misma red Wi‑Fi.</p>
+  </div>
+<script>
+  // Textos de la pantalla agrupados por código de idioma.
+  const T = {
+    es: { lbl: 'Dirección del servidor', go: 'Entrar al portal', chk: 'Comprobando conexión…', bad: 'No se pudo conectar con el servidor. Revisa la dirección y que estés en la misma red Wi‑Fi.', inv: 'Escribe una dirección válida, por ejemplo http://192.168.1.15:8000', help: 'Prototipo académico. El celular y el computador que ejecuta el servidor deben estar en la misma red Wi‑Fi.' },
+    en: { lbl: 'Server address', go: 'Open the portal', chk: 'Checking connection…', bad: 'Could not reach the server. Check the address and that you are on the same Wi‑Fi network.', inv: 'Enter a valid address, e.g. http://192.168.1.15:8000', help: 'Academic prototype. The phone and the computer running the server must be on the same Wi‑Fi network.' },
+    icr: { lbl: 'Server adres', go: 'Go iin di portal', chk: 'Chekin di konekshan…', bad: 'Kyaan riich di server. Chek di adres an mek shuor yu de pan di siem Wi‑Fi.', inv: 'Rait wan gud adres, laik http://192.168.1.15:8000', help: 'Skuul prototaip. Di fuon an di kompyuuta wid di server hafi de pan di siem Wi‑Fi.' },
+  };
+  // Referencias DOM para recuperar controles y mostrar mensajes de estado.
+  const $ = id => document.getElementById(id);
+  const srv = $('srv'), lang = $('lang'), go = $('go'), msg = $('msg');
+  // Recupera servidor e idioma almacenados; la dirección privada inicial es un valor de ejemplo.
+  srv.value = localStorage.getItem('sai-server') || 'http://192.168.1.15:8000';
+  lang.value = localStorage.getItem('sai-lang') || 'es';
+  // Aplica el idioma de la interfaz inicial y actualiza el atributo lang.
+  function paint() {
+    const t = T[lang.value];
+    $('lblSrv').textContent = t.lbl; go.textContent = t.go; $('help').textContent = t.help;
+    document.documentElement.lang = lang.value;
+  }
+  lang.onchange = () => { localStorage.setItem('sai-lang', lang.value); paint(); };
+  paint();
+
+  // Normaliza la dirección a un origen HTTP o HTTPS sin rutas adicionales.
+  function normalize(v) {
+    v = v.trim().replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(v)) v = 'http://' + v;
+    try { const u = new URL(v); return u.origin; } catch { return null; }
+  }
+
+  // Intercepta el envío, verifica formato de URL y evita múltiples intentos simultáneos.
+  $('f').onsubmit = async (e) => {
+    e.preventDefault();
+    const t = T[lang.value];
+    const base = normalize(srv.value);
+    msg.className = 'msg';
+    if (!base) { msg.className = 'msg err'; msg.textContent = t.inv; return; }
+    go.disabled = true; msg.textContent = t.chk;
+    // Programa la cancelación de la solicitud si no termina en seis segundos.
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      // no-cors: solo comprueba que el servidor responde; el portal se carga después en la misma vista.
+      // Una respuesta no-cors es opaca: no valida el código HTTP ni el contenido del portal; solo detecta ciertos fallos de comunicación.
+      await fetch(base + '/turismo/state', { mode: 'no-cors', signal: ctrl.signal, cache: 'no-store' });
+      // Recuerda la dirección aceptada y navega al portal remoto con el idioma correspondiente.
+      localStorage.setItem('sai-server', base);
+      location.href = base + '/portal?lang=' + encodeURIComponent(lang.value);
+    // Informa un fallo de conexión y habilita nuevamente el botón.
+    } catch {
+      msg.className = 'msg err'; msg.textContent = t.bad; go.disabled = false;
+    } finally { clearTimeout(timer); }
+  };
+</script>
+</body>
+</html>

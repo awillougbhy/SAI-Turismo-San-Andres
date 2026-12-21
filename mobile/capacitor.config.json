@@ -1,0 +1,13 @@
+{
+  "appId": "co.sai.turismo",
+  "appName": "SAI Turismo",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

@@ -1,0 +1,368 @@
+/* SAI Turismo — Estilos de la portada pública: paleta caribeña, navegación, buscador, tarjetas de categorías, recomendaciones y adaptación a pantallas pequeñas. */
+
+/* Variables de diseño comunes para colores y fondo. */
+:root {
+    --ocean-dark: #063B4C;
+    --ocean-turquoise: #008F95;
+    --ocean-light: #48CAE4;
+    --sand: #F4E6CE;
+    --white: #FFFFFF;
+    --background: #F7FAFA;
+    --text-dark: #183B46;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text-dark);
+}
+
+/* MENÚ PRINCIPAL */
+
+/* Barra de navegación y marca principal. */
+.tourism-navbar {
+    background-color: var(--ocean-dark);
+    padding: 16px 0;
+}
+
+.tourism-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.tourism-brand strong {
+    display: block;
+    font-size: 22px;
+}
+
+.tourism-brand small {
+    display: block;
+    color: #BDEDF0;
+    font-size: 12px;
+}
+
+.tourism-navbar .nav-link {
+    color: #FFFFFF;
+    font-size: 15px;
+    margin: 0 8px;
+}
+
+.tourism-navbar .nav-link:hover {
+    color: var(--ocean-light);
+}
+
+.language-selector {
+    min-width: 110px;
+    font-size: 14px;
+}
+
+/* BANNER PANORÁMICO */
+
+/* Imagen panorámica de la isla con tamaño adaptable. */
+.tourism-banner {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--ocean-dark);
+}
+
+.banner-image {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 38vw, 520px);
+    object-fit: cover;
+    object-position: center;
+}
+
+/* PRESENTACIÓN Y BUSCADOR */
+
+/* Presentación y formulario de búsqueda. */
+.search-section {
+    background-color: var(--ocean-turquoise);
+    color: var(--white);
+    padding: 32px 0;
+}
+
+.search-section h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.search-section p {
+    font-size: 17px;
+    margin-bottom: 24px;
+}
+
+.tourism-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.tourism-search span {
+    font-size: 20px;
+    margin-left: 8px;
+}
+
+.tourism-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+.tourism-search input:focus {
+    outline: 2px solid var(--ocean-turquoise);
+    border-radius: 5px;
+}
+
+.tourism-search button {
+    background-color: var(--ocean-dark);
+    color: var(--white);
+    border: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.tourism-search button:hover {
+    background-color: #0B586D;
+}
+
+/* CATEGORÍAS */
+
+/* Tarjetas y distribución de categorías turísticas. */
+.categories-section {
+    padding: 50px 0;
+    background-color: var(--white);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: var(--ocean-dark);
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: #687C83;
+}
+
+.tourism-card {
+    background-color: var(--white);
+    border-radius: 18px;
+    height: 100%;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(6, 59, 76, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tourism-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(6, 59, 76, 0.18);
+}
+
+.card-image-container {
+    height: 230px;
+    overflow: hidden;
+}
+
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.tourism-card:hover img {
+    transform: scale(1.05);
+}
+
+.tourism-card-content {
+    padding: 22px;
+}
+
+.tourism-card-content h3 {
+    color: var(--ocean-dark);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.tourism-card-content p {
+    color: #687C83;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.explore-button {
+    color: #007A80;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-weight: 600;
+}
+
+.explore-button:disabled {
+    opacity: 0.75;
+}
+
+/* RECOMENDACIONES */
+
+/* Bloque de acceso a recomendaciones inteligentes. */
+.recommendation-section {
+    padding: 45px 0;
+    background-color: var(--background);
+}
+
+.recommendation-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: #E3F5F4;
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.recommendation-icon {
+    font-size: 60px;
+}
+
+.feature-label {
+    color: #007A80;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.recommendation-content h2 {
+    color: var(--ocean-dark);
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.recommendation-content p {
+    color: #526A73;
+}
+
+.recommendation-button {
+    border: none;
+    background-color: var(--ocean-dark);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+.recommendation-button:disabled {
+    opacity: 0.75;
+}
+
+/* PIE DE PÁGINA */
+
+/* Pie de página con enlaces de navegación. */
+.tourism-footer {
+    background-color: var(--ocean-dark);
+    color: var(--white);
+    padding: 45px 0 20px;
+}
+
+.tourism-footer h4,
+.tourism-footer h5 {
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.tourism-footer p,
+.tourism-footer a {
+    color: #C4DDE4;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tourism-footer a {
+    display: block;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.tourism-footer hr {
+    margin-top: 30px;
+    border-color: #FFFFFF;
+}
+
+/* DISEÑO PARA CELULARES */
+
+/* Ajustes para pantallas móviles. */
+@media (max-width: 768px) {
+
+    .tourism-brand strong {
+        font-size: 18px;
+    }
+
+    .search-section {
+        padding: 25px 0;
+    }
+
+    .search-section p {
+        font-size: 14px;
+    }
+
+    .tourism-search {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .tourism-search input {
+        font-size: 14px;
+    }
+
+    .tourism-search button {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .card-image-container {
+        height: 210px;
+    }
+
+    .recommendation-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .categories-section {
+        padding: 35px 0;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tourism-card,
+    .card-image-container img {
+        transition: none;
+    }
+
+}
